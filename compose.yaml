@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:16.14-alpine
+    environment:
+      POSTGRES_USER: mill
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run bootstrap first}
+      POSTGRES_DB: mill
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - mill_data:/var/lib/postgresql/data
+      - ./tools/init.sql:/docker-entrypoint-initdb.d/01-test.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mill -d mill"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  mill_data:

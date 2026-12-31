@@ -1,0 +1,1 @@
+CREATE DATABASE mill_test;

@@ -1,0 +1,37 @@
+python lab.py test
+.............................                                            [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  .venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                   Stmts   Miss  Cover   Missing
+----------------------------------------------------
+apps/api/__init__.py       0      0   100%
+apps/api/auth.py          56      1    98%   49
+apps/api/commands.py     129      5    96%   39, 54, 168, 245, 270
+apps/api/db.py            95      5    95%   39, 75, 116, 123, 188
+apps/api/domain.py        37      0   100%
+apps/api/main.py         140      2    99%   72, 115
+apps/api/manage.py        59      6    90%   46, 92, 103-106
+apps/api/models.py        80      0   100%
+----------------------------------------------------
+TOTAL                    596     19    97%
+Required test coverage of 80% reached. Total coverage: 96.81%
+29 passed, 1 warning in 95.46s (0:01:35)
+python lab.py e2e
+  ✓  1 e2e/drill.spec.ts:39:1 › real dataset, responsive reading, keyboard, zoom and optional audit (14.6s)
+  ✓  2 e2e/drill.spec.ts:85:1 › stale transfer, quarantine, rejected shipment, return and final disposal (12.4s)
+  ✓  3 e2e/drill.spec.ts:173:1 › acknowledged transfer, lost read, repeat intent and private logout (4.2s)
+  ✓  4 e2e/drill.spec.ts:226:1 › rejoined branches expose every edge without overlapping controls (5.2s)
+  ✓  5 e2e/drill.spec.ts:292:1 › annex-only lot and edge vanish even if logout read fails (4.1s)
+  5 passed (44.2s)
+python lab.py audit
+found 0 vulnerabilities
+WARNING:pip_audit._cli:--no-deps is supported, but users are encouraged to fully hash their pinned dependencies
+WARNING:pip_audit._cli:Consider using a tool like `pip-compile`: https://pip-tools.readthedocs.io/en/latest/#using-hashes
+No known vulnerabilities found

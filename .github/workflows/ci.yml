@@ -1,0 +1,28 @@
+name: local-mill
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - run: make bootstrap
+      - run: make check
+      - run: make db
+      - run: make test
+      - run: cd apps/web && npx playwright install --with-deps chromium
+      - run: make e2e
+      - run: make bench
+      - run: make audit
+      - if: always()
+        run: make down

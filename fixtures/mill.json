@@ -1,0 +1,9 @@
+[
+  ["RECEIVE", {"lot":"YN-042","name":"Indigo yarn","qty":600,"location":"MILL"}],
+  ["RECEIVE", {"lot":"YN-043","name":"Cotton yarn","qty":120,"location":"MILL"}],
+  ["TRANSFORM", {"inputs":[{"lot":"YN-042","qty":600}],"outputs":[{"lot":"DY-101","name":"Warp roll","qty":360},{"lot":"DY-102","name":"Weft roll","qty":240}],"location":"MILL"}],
+  ["TRANSFORM", {"inputs":[{"lot":"YN-043","qty":120},{"lot":"DY-102","qty":240}],"outputs":[{"lot":"MX-201","name":"Twill blend","qty":360}],"location":"MILL"}],
+  ["TRANSFORM", {"inputs":[{"lot":"DY-101","qty":360}],"outputs":[{"lot":"RB-301","name":"Denim roll A","qty":200},{"lot":"RB-302","name":"Denim roll B","qty":160}],"location":"MILL"}],
+  ["MOVE", {"lot":"RB-301","qty":200,"src":"MILL","dst":"DEPOT"}],
+  ["MOVE", {"lot":"RB-302","qty":160,"src":"MILL","dst":"DISPATCH"}]
+]
